@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- Bu dosya sayfa.html, style.css, core.mjs ve app.mjs dosyalarından "node yap.mjs" ile üretilir. Değişikliği o dosyalarda yap. -->
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0709">
+  <title>Beyaz Körlük</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>/*STIL*/</style>
+</head>
+<body>
+  <header>
+    <h1>❄️ Beyaz Körlük</h1>
+    <p>Rüzgâr karı savurunca yol birden yok oluyor. Bu havada kaç metre görürsün, kaçla gidersen zamanında durursun?</p>
+  </header>
+  <main>
+    <section class="sol">
+      <div class="kart vurgu" id="yolKart">
+        <div class="baslik"><h2>Direksiyondan</h2><span class="rozet" id="gorusAd"></span></div>
+        <div class="yol"><canvas id="tuval" width="960" height="600" role="img" aria-label="Sürücünün gözünden karlı yol"></canvas><p id="etiket"></p></div>
+        <p class="sonuc" id="sonuc" aria-live="polite"></p>
+        <div class="dugmeler"><button id="basla">🚗 Sürüp dene</button><button id="fren" hidden>FREN!</button></div>
+        <label id="kamyonL" style="margin-top:14px"><span>Yolda duran kamyon: <b id="kamyonY"></b></span><input id="kamyon" type="range" min="10" max="400" step="5" value="60"></label>
+        <p class="not">"Sürüp dene"de yolun ilerisinde duran bir kamyon var, ne zaman çıkacağı belli değil. Görür görmez FREN düğmesine ya da boşluk tuşuna bas. Hızını "Kaçla gidilir?" kartında seçiyorsun.</p>
+      </div>
+      <div class="kart" id="egriKart">
+        <h2>Rüzgâr artınca görüş</h2>
+        <svg id="egri" viewBox="0 0 560 290" role="img" aria-label="Rüzgâr hızına göre görüş mesafesi eğrisi"></svg>
+        <p class="not" id="egriNot"></p>
+      </div>
+      <div class="kart" id="kalKart">
+        <h2>Yolda kalırsan</h2>
+        <ul>
+          <li><b>Arabada kal.</b> Birkaç metre ötede yolunu kaybedebilirsin. 112'yi ara, yerini söyle.</li>
+          <li><b>Egzozun önünü aç.</b> Kar egzozu kapatırsa zehirli karbonmonoksit içeri dolar; kokusu yoktur. Egzozun açık olduğundan emin olmadan motoru çalıştırma.</li>
+          <li>Motoru aralıklı çalıştır, rüzgâr almayan taraftaki camı az aç.</li>
+          <li>Dörtlüleri yak, antene ya da kapıya parlak bir bez bağla.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="sag">
+      <div class="kart" id="havaKart">
+        <h2>Hava</h2>
+        <div class="hazir" id="hazir"></div>
+        <div class="buyuk"><strong id="gorus"></strong><span id="gorusNot"></span></div>
+        <div class="ikili">
+          <label><span>Rüzgâr: <b id="ruzgarY"></b></span><input id="ruzgar" type="range" min="0" max="120" step="1"></label>
+          <label><span>Kar yağışı: <b id="karY"></b></span><input id="kar" type="range" min="0" max="8" step="0.5"></label>
+          <label><span>Sıcaklık: <b id="sicakY"></b></span><input id="sicak" type="range" min="-40" max="5" step="1"></label>
+        </div>
+        <label class="sec"><input id="taze" type="checkbox">Yerde rüzgârın savuracağı taze kar var</label>
+      </div>
+      <div class="kart" id="hizKart">
+        <h2>Kaçla gidilir?</h2>
+        <div class="buyuk"><strong id="guvenli"></strong><span id="guvenliNot"></span></div>
+        <div class="ikili">
+          <label>Yol<select id="zemin"></select></label>
+          <label><span>Tepki süresi: <b id="tepkiY"></b></span><input id="tepki" type="range" min="0.7" max="2.5" step="0.1" value="1.5"></label>
+        </div>
+        <label><span>Senin hızın: <b id="hizY"></b></span><input id="hiz" type="range" min="10" max="130" step="5" value="70"></label>
+        <label class="sec"><input id="dar" type="checkbox">Dar yol, karşıdan araç gelebilir (görüşün yarısında dur)</label>
+        <div class="serit" id="serit"></div>
+        <div class="anahtar"><span><i style="background:#8fb8e8"></i>tepki yolu</span><span><i style="background:var(--red)"></i>fren yolu</span><span><i style="background:var(--gold)"></i>görebildiğin yer</span></div>
+        <p class="not" id="hizNot"></p>
+      </div>
+      <div class="kart" id="sogukKart">
+        <h2>Dışarıda kalırsan</h2>
+        <div class="kutular uc" id="soguk"></div>
+        <p class="not">Donma süresi kuru, açık ten içindir. Islak ten daha çabuk soğur.</p>
+      </div>
+    </section>
+  </main>
+  <script type="module">/*BETIK*/</script>
+</body>
+</html>
